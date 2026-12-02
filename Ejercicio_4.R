@@ -1,9 +1,8 @@
-# =====================================================================
-# Proyecto Probabilidad y Estadística — Ejercicio 4
+#Ejercicio 4
 # Intervalos de confianza del 95 % para la media
-# =====================================================================
 
-# --- 4a) Recuperar exactamente las muestras del ejercicio 1 -----------
+
+#  4a) Recuperar exactamente las muestras del ejercicio 1 
 # Estas líneas permiten ejecutar este archivo por separado. Si se integra
 # después del ejercicio 1, se pueden omitir porque las muestras ya existen.
 RNGkind("Mersenne-Twister")
