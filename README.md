@@ -27,7 +27,7 @@ de confianza.
 
 | Archivo | Descripción |
 |---|---|
-| `main.R` | Ejecución completa de los cuatro ejercicios y generación de resultados y gráficos. |
+| `Proyecto_ProbEst.R` | Ejecución completa de los cuatro ejercicios y generación de resultados y gráficos. |
 | `Ejercicio_1.R` | Números pseudoaleatorios y distribución uniforme. |
 | `Ejercicio_2.R` | Simulación de un juego de azar y ganancia esperada. |
 | `Ejercicio_3.R` | Distribución de la suma de dos dados. |
@@ -110,16 +110,16 @@ Desde RStudio, establecer la carpeta del repositorio como
 directorio de trabajo y ejecutar:
 
 ```r
-source("main.R")
+source("Proyecto_ProbEst.R")
 ```
 
 Alternativamente, desde la terminal:
 
 ```bash
-Rscript main.R
+Rscript Proyecto_ProbEst.R
 ```
 
-El archivo `main.R` ejecuta secuencialmente los cuatro
+El archivo `Proyecto_ProbEst.R` integra y ejecuta, sin depender de otros scripts, los cuatro
 ejercicios, muestra los resultados numéricos en la consola
 y genera automáticamente los gráficos correspondientes.
 
@@ -141,8 +141,8 @@ source("Ejercicio_3.R")
 source("Ejercicio_4.R")
 ```
 
-El ejercicio 4 reproduce las mismas muestras uniformes
-generadas en el ejercicio 1 mediante el uso de la misma semilla.
+En el script integrado, el ejercicio 4 reutiliza directamente las muestras del ejercicio 1.
+En los archivos individuales, el ejercicio 4 reproduce las muestras mediante la misma semilla.
 
 ## Reproducibilidad
 
