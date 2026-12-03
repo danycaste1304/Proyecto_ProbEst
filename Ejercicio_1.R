@@ -8,16 +8,16 @@
 print(RNGkind())
 
 # Con la misma semilla se obtiene la misma secuencia 
-set.seed(123); x1 <- runif(3)
-set.seed(123); x2 <- runif(3)
-set.seed(456); x3 <- runif(3)
-identical(x1, x2)   # TRUE 
-identical(x1, x3)   # FALSE
+set.seed(123); x1 <- runif(3)   # 3 números con semilla 123
+set.seed(123); x2 <- runif(3)   # comprobar que se repite la semilla 123
+set.seed(456); x3 <- runif(3)   # otra semilla
+identical(x1, x2)   # TRUE : misma semilla = misma secuencia
+identical(x1, x3)   # FALSE: otra semilla = otra secuencia
 
 # --- Generación de las muestras ---------------------------------------
 set.seed(2026)                                   # semilla del proyecto
-tamanos  <- c(50, 500, 5000)
-muestras <- lapply(tamanos, function(n) runif(n, min = 0, max = 1))
+tamanos  <- c(50, 500, 5000) 
+muestras <- lapply(tamanos, function(n) runif(n, min = 0, max = 1)) #lapply->lista
 names(muestras) <- paste0("n", tamanos)          
 
 # Valores teóricos de U(0,1) donde a=0 y b=1
@@ -27,10 +27,10 @@ var_teo <- 1/12                                  # (b-a)^2/12
 # --- 1a) Media y varianza muestrales vs. teóricas ---------------------
 tabla1 <- data.frame(
   n         = tamanos,
-  media     = sapply(muestras, mean),
-  varianza  = sapply(muestras, var)              # divisor n-1
+  media     = sapply(muestras, mean), #sapply->vector
+  varianza  = sapply(muestras, var)              # divisor n-1, tipo s^2
 )
-tabla1$err_media   <- abs(tabla1$media - mu_teo)
+tabla1$err_media   <- abs(tabla1$media - mu_teo) #error en media
 tabla1$err_var_rel <- 100 * abs(tabla1$varianza - var_teo) / var_teo   # en %
 print(round(tabla1, 4))
 
