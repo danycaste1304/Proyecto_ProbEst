@@ -8,11 +8,19 @@
 print(RNGkind())
 
 # Con la misma semilla se obtiene la misma secuencia 
+<<<<<<< HEAD
 set.seed(123); x1 <- runif(3)   # 3 números con semilla 123
 set.seed(123); x2 <- runif(3)   # comprobar que se repite la semilla 123
 set.seed(456); x3 <- runif(3)   # otra semilla
 identical(x1, x2)   # TRUE : misma semilla = misma secuencia
 identical(x1, x3)   # FALSE: otra semilla = otra secuencia
+=======
+set.seed(123); x1 <- runif(3)
+set.seed(123); x2 <- runif(3)
+set.seed(456); x3 <- runif(3)
+cat("Misma semilla, misma secuencia:", identical(x1, x2), "\n")
+cat("Semillas distintas, distinta secuencia:", identical(x1, x3), "\n")
+>>>>>>> fce1c38 (add: actualización final ejercicios, main completo y readme)
 
 # --- Generación de las muestras ---------------------------------------
 set.seed(2026)                                   # semilla del proyecto
@@ -36,11 +44,14 @@ print(round(tabla1, 4))
 
 # --- 1b) Histogramas ---------------------------------------------------
 # Escala de densidad, mismas 10 clases en los tres para poder comparar.
+clases <- seq(0, 1, by = 0.1)
+densidad_max <- max(sapply(muestras, function(x)
+  max(hist(x, breaks = clases, plot = FALSE)$density)))
 png("Histogramas.png", width = 9, height = 3, units = "in", res = 300)
 par(mfrow = c(1, 3))
 for (i in 1:3) {
-  hist(muestras[[i]], breaks = seq(0, 1, by = 0.1), freq = FALSE,
-       ylim = c(0, 1.6), col = "grey85",
+  hist(muestras[[i]], breaks = clases, freq = FALSE,
+       ylim = c(0, 1.1 * densidad_max), col = "grey85",
        main = paste("n =", tamanos[i]), xlab = "x", ylab = "Densidad")
 }
 dev.off()

@@ -43,12 +43,14 @@ print (tabla_frecuencias, row.names = FALSE)
 
 #c)
 
+png("Barras.png", width = 8, height = 4.5, units = "in", res = 300)
 barplot(
     frecuencia_ab,
     main = "Sumas observadas",
     xlab = "Suma de los dados",
     ylab = "Frecuencia"
 )
+dev.off()
 
 #d)
 prob <- numeric(12)
