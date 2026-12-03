@@ -20,7 +20,7 @@ tamanos  <- c(50, 500, 5000)
 muestras <- lapply(tamanos, function(n) runif(n, min = 0, max = 1))
 names(muestras) <- paste0("n", tamanos)          
 
-# Valores teóricos de U(0,1)
+# Valores teóricos de U(0,1) donde a=0 y b=1
 mu_teo  <- 1/2                                   # (a+b)/2
 var_teo <- 1/12                                  # (b-a)^2/12
 
